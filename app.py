@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import altair as alt
 
-st.title("📊 Result Tracker")
+st.title("📊Result Tracker")
 file = st.sidebar.file_uploader("Upload marks CSV", type="csv")
 gpa_file = st.sidebar.file_uploader("Upload GPA CSV", type="csv")
 
