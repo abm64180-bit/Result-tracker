@@ -8,8 +8,10 @@ st.title("📊 Result Tracker")
 file = st.sidebar.file_uploader("Upload marks CSV", type="csv")
 gpa_file = st.sidebar.file_uploader("Upload GPA CSV", type="csv")
 
-df = pd.read_csv(file) if file else None
-g = pd.read_csv(gpa_file) if gpa_file else None
+demo = st.sidebar.checkbox("Try with sample data")
+
+df = pd.read_csv(file) if file else (pd.read_csv("marks.csv") if demo else None)
+g = pd.read_csv(gpa_file) if gpa_file else (pd.read_csv("gpa.csv") if demo else None)
 
 marks_ok = df is not None and {"subject", "marks"}.issubset(df.columns)
 gpa_ok = g is not None and {"trimester", "gpa"}.issubset(g.columns)
